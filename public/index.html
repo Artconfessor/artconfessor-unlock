@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>Artconfessor | Unlock</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #090909;
+      color: #f5f5f5;
+      font-family: Arial, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    main {
+      width: 100%;
+      max-width: 460px;
+      text-align: center;
+    }
+    .brand {
+      font-size: 13px;
+      letter-spacing: 5px;
+      color: #c5a46d;
+      margin-bottom: 45px;
+    }
+    h1 {
+      font-size: clamp(36px, 9vw, 54px);
+      margin: 0 0 14px;
+      letter-spacing: -2px;
+    }
+    .intro {
+      color: #aaa;
+      line-height: 1.7;
+      margin-bottom: 35px;
+    }
+    input {
+      width: 100%;
+      padding: 17px;
+      border: 1px solid #393939;
+      border-radius: 9px;
+      background: #151515;
+      color: white;
+      font-size: 15px;
+      outline: none;
+    }
+    button {
+      width: 100%;
+      margin-top: 14px;
+      padding: 17px;
+      border: 0;
+      border-radius: 9px;
+      background: #c5a46d;
+      color: #090909;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #message {
+      color: #aaa;
+      font-size: 13px;
+      margin-top: 18px;
+      line-height: 1.6;
+    }
+    footer {
+      color: #666;
+      font-size: 12px;
+      margin-top: 55px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">ARTCONFESSOR</div>
+    <h1>Knowledge<br>should be shared.</h1>
+    <p class="intro">
+      Independent insights on education, finance,
+      business and technology. Follow Artconfessor
+      to unlock our free resources.
+    </p>
+
+    <input
+      id="postUrl"
+      type="url"
+      placeholder="Paste the original X post link"
+    >
+
+    <button onclick="unlock()">
+      CONTINUE TO UNLOCK
+    </button>
+
+    <p id="message">
+      You'll be asked to sign in with X to verify your follow.
+    </p>
+
+    <footer>ARTCONFESSOR · INDEPENDENT MEDIA</footer>
+  </main>
+
+  <script>
+    function unlock() {
+      const input = document.getElementById("postUrl");
+      const message = document.getElementById("message");
+
+      try {
+        const url = new URL(input.value.trim());
+
+        if (
+          !["x.com", "www.x.com", "twitter.com", "www.twitter.com"]
+          .includes(url.hostname)
+        ) {
+          throw new Error();
+        }
+
+        message.textContent =
+          "The page is being prepared for X authentication. Follow verification is not active yet.";
+      } catch {
+        message.textContent =
+          "Please enter a valid link to an X post.";
+      }
+    }
+  </script>
+</body>
+</html>
